@@ -1,4 +1,5 @@
-#includstdio.h>
+#include<stdio.h>
+#include<stdlib.h>
 #include<string.h>
 #include<math.h>
 #include<conio.h>
@@ -91,16 +92,18 @@ void main()
 
 void decimalToBinary()
 {
-    char out[30];
+    char out[33];
     int num, temp, i;
     system("cls");
     printf("Decimal To Binary\n\n");
     printf("Enter a Decimal Number -- ");
     scanf("%d",&num);
+    fflush(stdin);
     temp = num;
     for(i = 0; temp > 0 ; temp = temp / 2){
         out[i++] = (temp % 2)+48;
     }
+    if(i == 0) out[i++] = '0';
     out[i] = '\0';
     strrev(out);
     printf("\n\nBinary of a Decimal Number %d is -- %s\n\n",num, out);
@@ -122,16 +125,18 @@ void decimalToBinary()
 
 void decimalToOctal()
 {
-    char out[30];
+    char out[33];
     int num, temp, i;
     system("cls");
     printf("Decimal To Octal\n\n");
     printf("Enter a Decimal Number -- ");
     scanf("%d",&num);
+    fflush(stdin);
     temp = num;
     for(i = 0; temp > 0 ; temp = temp / 8){
         out[i++] = (temp % 8)+48;
     }
+    if(i == 0) out[i++] = '0';
     out[i] = '\0';
     strrev(out);
     printf("\n\nOctal of a Decimal Number %d is -- %s\n\n",num, out);
@@ -153,23 +158,25 @@ void decimalToOctal()
 
 void decimalToHexaDecimal()
 {
-    char out[30];
+    char out[33];
     int num, temp, i;
     system("cls");
     printf("Decimal To HexaDecimal\n\n");
     printf("Enter a Decimal Number -- ");
     scanf("%d",&num);
+    fflush(stdin);
     temp = num;
     for(i = 0; temp > 0 ; temp = temp / 16){
         out[i++] = (temp%16 <= 9) ? (temp % 16)+48 :(temp % 16)+55;
     }
+    if(i == 0) out[i++] = '0';
     out[i] = '\0';
     strrev(out);
     printf("\n\nHexaDecimal of a Decimal Number %d is -- %s\n\n",num, out);
     printf("\nPress 1 for Continue.. Press 2 for Main Menu Press 3 for Exit\n");
     c = getch();
     if ( c == '1')
-        decimalToOctal();
+        decimalToHexaDecimal();
     else if ( c == '2')
         main();
     else if ( c == '3' ){
@@ -229,9 +236,10 @@ void binaryToOctal()
     for(i = 0; temp > 0 ; temp = temp / 8){
         out[i++] = (temp % 8)+48;
     }
+    if(i == 0) out[i++] = '0';
     out[i] = '\0';
     strrev(out);
-    printf("\n\nOctal of a Binary Number %d is -- %s\n\n",out1, out);
+    printf("\n\nOctal of a Binary Number %s is -- %s\n\n",inp, out);
     printf("\nPress 1 for Continue.. Press 2 for Main Menu Press 3 for Exit\n");
     c = getch();
     if ( c == '1')
@@ -265,9 +273,10 @@ void binaryToHexaDecimal()
     for(i = 0; temp > 0 ; temp = temp / 16){
         out[i++] = (temp%16 <= 9) ? (temp % 16)+48 :(temp % 16)+55;
     }
+    if(i == 0) out[i++] = '0';
     out[i] = '\0';
     strrev(out);
-    printf("\n\nOctal of a Binary Number %d is -- %s\n\n",out1, out);
+    printf("\n\nHexaDecimal of a Binary Number %s is -- %s\n\n",inp, out);
     printf("\nPress 1 for Continue.. Press 2 for Main Menu Press 3 for Exit\n");
     c = getch();
     if ( c == '1')
@@ -330,6 +339,7 @@ void octalToBinary()
     for(i = 0; temp > 0 ; temp = temp / 2){
         out1[i++] = (temp % 2)+48;
     }
+    if(i == 0) out1[i++] = '0';
     out1[i] = '\0';
     strrev(out1);
     printf("\n\nBinary of a Octal Number %s is -- %s\n\n",inp, out1);
@@ -366,6 +376,7 @@ void octalToHexaDecimal()
     for(i = 0; temp > 0 ; temp = temp / 16){
         out1[i++] = (temp%16 <= 9) ? (temp % 16)+48 :(temp % 16)+55;
     }
+    if(i == 0) out1[i++] = '0';
     out1[i] = '\0';
     strrev(out1);
     printf("\n\nHexaDecimal of a Octal Number %s is -- %s\n\n",inp, out1);
@@ -438,6 +449,7 @@ void hexaDecimalToBinary()
     for(i = 0; temp > 0 ; temp = temp / 2){
         out1[i++] = (temp % 2)+48;
     }
+    if(i == 0) out1[i++] = '0';
     out1[i] = '\0';
     strrev(out1);
     printf("\n\nBinary of a HexaDecimal Number %s is -- %s\n\n",tmp, out1);
@@ -462,7 +474,7 @@ void hexaDecimalToOctal()
     char inp[30],tmp[30], out1[30];
     int out=0, temp, i, l, p=0,t;
     system("cls");
-    printf("HexaDecimal To Binary\n\n");
+    printf("HexaDecimal To Octal\n\n");
     printf("Enter a HexaDecimal Number -- ");
     gets(inp);
     strcpy(tmp,inp);
@@ -476,6 +488,7 @@ void hexaDecimalToOctal()
     for(i = 0; temp > 0 ; temp = temp / 8){
         out1[i++] = (temp % 8)+48;
     }
+    if(i == 0) out1[i++] = '0';
     out1[i] = '\0';
     strrev(out1);
     printf("\n\nOctal of a HexaDecimal Number %s is -- %s\n\n",tmp, out1);
